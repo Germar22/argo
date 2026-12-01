@@ -1,6 +1,6 @@
 object TppReport
   AutoStop = False
-  DataPipeline = test
+  DataPipeline = statement
   PassSetting = psTwoPass
   PrinterSetup.BinName = 'Default'
   PrinterSetup.DocumentName = 'Open Invoices'
@@ -67,7 +67,7 @@ object TppReport
   XLSSettings.WorksheetName = 'Report'
   Version = '19.04'
   mmColumnWidth = 203200
-  DataPipelineName = 'test'
+  DataPipelineName = 'statement'
   object ppTitleBand1: TppTitleBand
     Background.Brush.Style = bsClear
     Border.mmPadding = 0
@@ -1543,6 +1543,7 @@ object TppReport
     object ppLabel23: TppLabel
       DesignLayer = ppDesignLayer1
       UserName = 'RunningBalanceHeader'
+      Visible = False
       HyperlinkEnabled = False
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
@@ -1685,7 +1686,7 @@ object TppReport
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
       DataField = 'DOCUMENT_TYPE_DESC'
-      DataPipeline = test
+      DataPipeline = statement
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Name = 'Tahoma'
@@ -1693,7 +1694,7 @@ object TppReport
       Font.Style = []
       TextAlignment = taCentered
       Transparent = True
-      DataPipelineName = 'test'
+      DataPipelineName = 'statement'
       mmHeight = 3440
       mmLeft = 22000
       mmTop = 0
@@ -1708,7 +1709,7 @@ object TppReport
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
       DataField = 'DOCUMENT_CODE'
-      DataPipeline = test
+      DataPipeline = statement
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Name = 'Tahoma'
@@ -1716,7 +1717,7 @@ object TppReport
       Font.Style = []
       TextAlignment = taCentered
       Transparent = True
-      DataPipelineName = 'test'
+      DataPipelineName = 'statement'
       mmHeight = 3440
       mmLeft = 41000
       mmTop = 0
@@ -1731,7 +1732,7 @@ object TppReport
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
       DataField = 'AMOUNT'
-      DataPipeline = test
+      DataPipeline = statement
       DisplayFormat = '#,0.00;-#,0.00'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -1740,7 +1741,7 @@ object TppReport
       Font.Style = []
       TextAlignment = taRightJustified
       Transparent = True
-      DataPipelineName = 'test'
+      DataPipelineName = 'statement'
       mmHeight = 3440
       mmLeft = 145000
       mmTop = 0
@@ -1755,7 +1756,7 @@ object TppReport
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
       DataField = 'DOCUMENT_DATE'
-      DataPipeline = test
+      DataPipeline = statement
       DisplayFormat = 'mm/dd/yyyy'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -1763,7 +1764,7 @@ object TppReport
       Font.Size = 9
       Font.Style = []
       Transparent = True
-      DataPipelineName = 'test'
+      DataPipelineName = 'statement'
       mmHeight = 3440
       mmLeft = 2117
       mmTop = 0
@@ -1778,7 +1779,7 @@ object TppReport
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
       DataField = 'LINE_INFO'
-      DataPipeline = test
+      DataPipeline = statement
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Name = 'Tahoma'
@@ -1786,7 +1787,7 @@ object TppReport
       Font.Style = []
       Transparent = True
       WordWrap = True
-      DataPipelineName = 'test'
+      DataPipelineName = 'statement'
       mmHeight = 5000
       mmLeft = 78000
       mmTop = 0
@@ -1797,11 +1798,12 @@ object TppReport
     object ppDBText9: TppDBText
       DesignLayer = ppDesignLayer1
       UserName = 'RunningBalance'
+      Visible = False
       HyperlinkEnabled = False
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
       DataField = 'RUNNING_BALANCE'
-      DataPipeline = test
+      DataPipeline = statement
       DisplayFormat = '#,0.00;-#,0.00'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -1810,7 +1812,7 @@ object TppReport
       Font.Style = [fsBold]
       TextAlignment = taRightJustified
       Transparent = True
-      DataPipelineName = 'test'
+      DataPipelineName = 'statement'
       mmHeight = 3440
       mmLeft = 172000
       mmTop = 0
@@ -1880,7 +1882,7 @@ object TppReport
       HyperlinkEnabled = False
       Border.Weight = 1.0000000000000000
       Border.mmPadding = 0
-      Caption = 'TOTAL'
+      Caption = 'GRAND TOTAL CURRENT BALANCE'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Name = 'Tahoma'
@@ -1892,7 +1894,7 @@ object TppReport
       mmHeight = 3440
       mmLeft = 0
       mmTop = 2117
-      mmWidth = 8996
+      mmWidth = 65000
       BandType = 7
       LayerName = Foreground
     end
@@ -1981,7 +1983,7 @@ object TppReport
   end
   object ppGroup1: TppGroup
     BreakName = 'CUSTOMER_NAME'
-    DataPipeline = test
+    DataPipeline = statement
     GroupFileSettings.NewFile = False
     GroupFileSettings.EmailFile = False
     KeepTogether = True
@@ -1990,7 +1992,7 @@ object TppReport
     UserName = 'Group1'
     mmNewColumnThreshold = 0
     mmNewPageThreshold = 0
-    DataPipelineName = 'test'
+    DataPipelineName = 'statement'
     NewFile = False
     object ppGroupHeaderBand1: TppGroupHeaderBand
       Background.Brush.Style = bsClear
@@ -2005,14 +2007,14 @@ object TppReport
         Border.Weight = 1.0000000000000000
         Border.mmPadding = 0
         DataField = 'CUSTOMER_NAME'
-        DataPipeline = test
+        DataPipeline = statement
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Name = 'Tahoma'
         Font.Size = 8
         Font.Style = [fsBold]
         Transparent = True
-        DataPipelineName = 'test'
+        DataPipelineName = 'statement'
         mmHeight = 3471
         mmLeft = 0
         mmTop = 0
@@ -2083,14 +2085,15 @@ object TppReport
         Font.Color = clWindowText
         Font.Name = 'Tahoma'
         Font.Size = 9
-        Font.Style = []
+        Font.Style = [fsBold]
         ResetComponent = ppGroup1
         ResetType = veGroupEnd
+        TextAlignment = taRightJustified
         Transparent = True
         mmHeight = 3704
-        mmLeft = -1058
+        mmLeft = 100000
         mmTop = 3175
-        mmWidth = 28575
+        mmWidth = 43000
         BandType = 5
         GroupNo = 0
         LayerName = Foreground
@@ -2166,7 +2169,7 @@ object TppReport
       raProgram.ProgramType = ttProcedure
       raProgram.Source = 
         'procedure CustomerTotalLabelOnCalc(var Value: Variant);'#13#10'begin'#13#10 +
-        '  Value := '#39'Total '#39' + test['#39'CUSTOMER_NAME'#39'];'#13#10'end;'#13#10
+        '  Value := '#39'Current Balance'#39';'#13#10'end;'#13#10
       raProgram.ComponentName = 'CustomerTotalLabel'
       raProgram.EventName = 'OnCalc'
       raProgram.EventID = 33
@@ -2177,7 +2180,7 @@ object TppReport
       raProgram.ProgramType = ttProcedure
       raProgram.Source = 
         'procedure TotalBalanceOnCalc(var Value: Variant);'#13#10'begin'#13#10'  Valu' +
-        'e := Value + test['#39'AMOUNT'#39'];'#13#10'end;'#13#10
+        'e := Value + statement['#39'AMOUNT'#39'];'#13#10'end;'#13#10
       raProgram.ComponentName = 'TotalBalance'
       raProgram.EventName = 'OnCalc'
       raProgram.EventID = 33
@@ -2188,7 +2191,7 @@ object TppReport
       raProgram.ProgramType = ttProcedure
       raProgram.Source = 
         'procedure CustomerTotalBalanceOnCalc(var Value: Variant);'#13#10'begin' +
-        #13#10'  Value := Value + test['#39'AMOUNT'#39'];'#13#10'end;'#13#10
+        #13#10'  Value := Value + statement['#39'AMOUNT'#39'];'#13#10'end;'#13#10
       raProgram.ComponentName = 'CustomerTotalBalance'
       raProgram.EventName = 'OnCalc'
       raProgram.EventID = 33
