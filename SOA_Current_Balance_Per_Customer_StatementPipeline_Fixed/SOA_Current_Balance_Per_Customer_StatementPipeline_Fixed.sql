@@ -1,20 +1,23 @@
 /*
-  ActiveOne SOA unified transaction query - crash-safe pipeline version
-  Configure/paste this SQL into the existing report data pipeline named plOpenInvoices.
-  IMPORTANT: Keep the RTM's DataPipeline/DataPipelineName as plOpenInvoices.
+  ActiveOne SOA - Current Balance per Customer
+  Pipeline name: statement
 
-  Grain:
+  Output grain:
     - One row per invoice
     - One row per payment_invoices allocation
-  Payment particulars identify the invoice receiving the allocation.
-  This query intentionally does not join a customer-level payment summary, which
-  would repeat payments against every invoice for the same customer.
 
-  Scope note: this is the invoice + applied-payment ledger only. It does not yet
-  reproduce discount, tax-credit, credit-memo, other adjustment, or original
-  aging-bucket logic. Reconcile those before production use.
+  CURRENT_BALANCE is the net customer balance repeated on each row for that
+  customer. In the RTM, the customer footer should show one balance per customer.
+  The RTM's CustomerTotalBalance and TotalBalance variables sum AMOUNT, so they
+  calculate the customer and grand totals from the same transaction rows.
+
+  Scope limitation:
+    This query includes invoice amounts and payment_invoices.AMOUNT_APPLIED only.
+    It does not yet include discounts, tax credits/withholding, credit memos,
+    unapplied credits, or other adjustments. Reconcile these before production use.
 */
 WITH transaction_rows AS (
+    /* One debit row per invoice */
     SELECT
         i.CUSTOMER_ID AS CUSTOMER_ID,
         c.NAME AS CUSTOMER_NAME,
@@ -32,6 +35,7 @@ WITH transaction_rows AS (
 
     UNION ALL
 
+    /* One credit row per invoice allocation on a payment */
     SELECT
         p.CUSTOMER_ID AS CUSTOMER_ID,
         c.NAME AS CUSTOMER_NAME,
@@ -55,28 +59,32 @@ WITH transaction_rows AS (
         ON c.ID = p.CUSTOMER_ID
     WHERE COALESCE(pi.AMOUNT_APPLIED, 0) <> 0
 ),
-ledger AS (
+customer_balances AS (
     SELECT
-        tr.*,
-        CAST(
-            SUM(tr.AMOUNT) OVER (
-                PARTITION BY tr.CUSTOMER_ID
-                ORDER BY tr.DOCUMENT_DATE, tr.SORT_ORDER, tr.DOCUMENT_ID, tr.DOCUMENT_CODE
-                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-            ) AS DECIMAL(18,4)
-        ) AS RUNNING_BALANCE
+        tr.CUSTOMER_ID,
+        CAST(SUM(tr.AMOUNT) AS DECIMAL(18,4)) AS CURRENT_BALANCE
     FROM transaction_rows tr
+    GROUP BY tr.CUSTOMER_ID
 )
 SELECT
-    CUSTOMER_ID,
-    CUSTOMER_NAME,
-    DOCUMENT_ID,
-    DOCUMENT_CODE,
-    DOCUMENT_DATE,
-    DUE_DATE,
-    DOCUMENT_TYPE_DESC,
-    LINE_INFO,
-    AMOUNT,
-    RUNNING_BALANCE
-FROM ledger
-ORDER BY CUSTOMER_NAME, CUSTOMER_ID, DOCUMENT_DATE, SORT_ORDER, DOCUMENT_ID, DOCUMENT_CODE;
+    tr.CUSTOMER_ID,
+    tr.CUSTOMER_NAME,
+    tr.DOCUMENT_ID,
+    tr.DOCUMENT_CODE,
+    tr.DOCUMENT_DATE,
+    tr.DUE_DATE,
+    tr.DOCUMENT_TYPE_DESC,
+    tr.LINE_INFO,
+    tr.AMOUNT,
+    cb.CURRENT_BALANCE
+FROM transaction_rows tr
+INNER JOIN customer_balances cb
+    ON cb.CUSTOMER_ID = tr.CUSTOMER_ID
+ORDER BY
+    tr.CUSTOMER_NAME,
+    tr.CUSTOMER_ID,
+    tr.DOCUMENT_DATE,
+    tr.SORT_ORDER,
+    tr.DOCUMENT_ID,
+    tr.DOCUMENT_CODE,
+    tr.LINE_INFO;
